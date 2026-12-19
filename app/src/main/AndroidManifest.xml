@@ -17,6 +17,9 @@
         <activity
             android:name=".auth.RegisterActivity"
             android:exported="false" />
+        <activity
+            android:name=".auth.ResetPasswordActivity"
+            android:exported="false" />
         <activity android:name=".flashcard.FlashcardActivity" android:exported="false" />
         <activity android:name=".quiz.QuizActivity" android:exported="false" />
         <activity android:name=".quiz.ResultActivity" android:exported="false" />

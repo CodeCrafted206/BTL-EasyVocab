@@ -34,8 +34,8 @@ public class LoginActivity extends AppCompatActivity {
         TextView tvRegister = findViewById(R.id.tvRegister);
 
         btnLogin.setOnClickListener(view -> login());
-        tvForgotPassword.setOnClickListener(view -> Toast.makeText(this,
-                "Tính năng khôi phục mật khẩu sẽ sớm được cập nhật.", Toast.LENGTH_SHORT).show());
+        tvForgotPassword.setOnClickListener(view ->
+                startActivity(new Intent(this, ResetPasswordActivity.class)));
         tvRegister.setOnClickListener(view ->
                 startActivity(new Intent(this, RegisterActivity.class)));
     }
