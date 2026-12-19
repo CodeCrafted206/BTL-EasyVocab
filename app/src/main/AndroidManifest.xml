@@ -12,6 +12,12 @@
         android:theme="@style/Theme.EasyVocab">
 
         <activity
+            android:name=".auth.LoginActivity"
+            android:exported="false" />
+        <activity
+            android:name=".auth.RegisterActivity"
+            android:exported="false" />
+        <activity
             android:name=".flashcard.AddEditWordActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

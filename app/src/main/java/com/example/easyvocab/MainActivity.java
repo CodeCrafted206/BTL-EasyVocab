@@ -27,10 +27,14 @@ public class MainActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        sessionManager = new SessionManager(this);
+        if (!sessionManager.isLoggedIn()) {
+            startActivity(new Intent(this, com.example.easyvocab.auth.LoginActivity.class));
+            finish();
+            return;
+        }
         showScreen(R.layout.activity_main);
         databaseHelper = new DatabaseHelper(this);
-        sessionManager = new SessionManager(this);
-
         tvGreeting = findViewById(R.id.tvGreeting);
         tvHomeProgress = findViewById(R.id.tvHomeProgress);
         tvHomeGoalHint = findViewById(R.id.tvHomeGoalHint);
@@ -90,13 +94,10 @@ public class MainActivity extends BaseActivity {
     private void handleLogout() {
         sessionManager.logout();
         refreshDashboard();
-        Toast.makeText(this,
-                "Đã đăng xuất. Khi ghép LoginActivity của Thành viên 2 sẽ quay về màn Đăng nhập.",
-                Toast.LENGTH_SHORT).show();
-        // TODO: Khi Thành viên 2 hoàn thành LoginActivity, bỏ comment 3 dòng dưới:
-        // Intent intent = new Intent(this, com.example.easyvocab.auth.LoginActivity.class);
-        // startActivity(intent);
-        // finish();
+        Toast.makeText(this, "Đã đăng xuất.", Toast.LENGTH_SHORT).show();
+        Intent intent = new Intent(this, com.example.easyvocab.auth.LoginActivity.class);
+        startActivity(intent);
+        finish();
     }
 
     private void openDeckList() {

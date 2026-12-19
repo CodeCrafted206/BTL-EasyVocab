@@ -19,4 +19,9 @@
     <color name="favorite_text">#D94769</color>
     <color name="white">#FFFFFF</color>
     <color name="black">#FF000000</color>
+    <color name="auth_blue">#4E63F6</color>
+    <color name="auth_background">#F7F8FC</color>
+    <color name="auth_text">#1E2438</color>
+    <color name="auth_hint">#8A91A5</color>
+    <color name="auth_border">#DDE2EF</color>
 </resources>

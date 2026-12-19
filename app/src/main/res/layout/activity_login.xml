@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:orientation="vertical" android:background="@color/auth_background">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="190dp" android:gravity="center" android:orientation="vertical" android:background="@color/auth_blue">
+        <ImageView android:layout_width="72dp" android:layout_height="72dp" android:src="@drawable/easyvocab_logo" android:contentDescription="@string/app_logo_description"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="EasyVocab" android:textColor="@color/white" android:textSize="25sp" android:textStyle="bold"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="Học từ vựng thật dễ dàng" android:textColor="#DCE1FF" android:textSize="13sp"/>
+    </LinearLayout>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="28dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Đăng nhập" android:textColor="@color/auth_text" android:textSize="25sp" android:textStyle="bold"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Chào mừng bạn quay trở lại!" android:textColor="@color/auth_hint" android:textSize="14sp"/>
+            <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:hint="Tên đăng nhập" app:boxBackgroundMode="outline" app:boxStrokeColor="@color/auth_blue" app:boxCornerRadiusTopStart="10dp" app:boxCornerRadiusTopEnd="10dp" app:boxCornerRadiusBottomStart="10dp" app:boxCornerRadiusBottomEnd="10dp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/etUsername" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text"/>
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:hint="Mật khẩu" app:endIconMode="password_toggle" app:boxBackgroundMode="outline" app:boxStrokeColor="@color/auth_blue" app:boxCornerRadiusTopStart="10dp" app:boxCornerRadiusTopEnd="10dp" app:boxCornerRadiusBottomStart="10dp" app:boxCornerRadiusBottomEnd="10dp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/etPassword" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPassword"/>
+            </com.google.android.material.textfield.TextInputLayout>
+            <TextView android:id="@+id/tvForgotPassword" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="end" android:layout_marginTop="12dp" android:text="Quên mật khẩu?" android:textColor="@color/auth_blue" android:textSize="13sp" android:textStyle="bold"/>
+            <Button android:id="@+id/btnLogin" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="25dp" android:background="@drawable/bg_login_button" android:text="Đăng nhập" android:textAllCaps="false" android:textColor="@color/white" android:textSize="15sp" android:textStyle="bold"/>
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:layout_marginTop="24dp" android:orientation="horizontal">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Chưa có tài khoản? " android:textColor="@color/auth_hint" android:textSize="13sp"/>
+                <TextView android:id="@+id/tvRegister" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Đăng ký ngay" android:textColor="@color/auth_blue" android:textSize="13sp" android:textStyle="bold"/>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

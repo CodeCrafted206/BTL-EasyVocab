@@ -10,5 +10,16 @@
         <item name="colorPrimary">@color/primary_blue</item>
         <item name="colorSecondary">@color/primary_purple</item>
     </style>
+    <style name="RegisterInput" parent="Widget.Material3.TextInputLayout.FilledBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="boxBackgroundColor">@color/card_white</item>
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+    </style>
+
     <style name="Theme.EasyVocab" parent="Base.Theme.EasyVocab" />
 </resources>
