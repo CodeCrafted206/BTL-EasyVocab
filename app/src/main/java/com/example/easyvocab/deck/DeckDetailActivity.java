@@ -179,13 +179,9 @@ public class DeckDetailActivity extends BaseActivity {
             Toast.makeText(this, "Bộ từ này chưa có từ vựng nào để học.", Toast.LENGTH_SHORT).show();
             return;
         }
-        Toast.makeText(this,
-                "Chức năng Học Flashcard sẽ được nối với FlashcardActivity của Thành viên 2.",
-                Toast.LENGTH_SHORT).show();
-        // TODO: Khi Thành viên 2 tạo FlashcardActivity, bỏ comment 3 dòng dưới:
-        // Intent intent = new Intent(this, com.example.easyvocab.flashcard.FlashcardActivity.class);
-        // intent.putExtra(DeckListActivity.EXTRA_DECK_ID, deckId);
-        // startActivity(intent);
+        Intent intent = new Intent(this, com.example.easyvocab.flashcard.FlashcardActivity.class);
+        intent.putExtra(DeckListActivity.EXTRA_DECK_ID, deckId);
+        startActivity(intent);
     }
 
     private void handleStartQuiz() {
@@ -196,13 +192,9 @@ public class DeckDetailActivity extends BaseActivity {
                     Toast.LENGTH_SHORT).show();
             return;
         }
-        Toast.makeText(this,
-                "Chức năng Kiểm tra sẽ được nối với QuizActivity của Thành viên 2.",
-                Toast.LENGTH_SHORT).show();
-        // TODO: Khi Thành viên 2 tạo QuizActivity, bỏ comment 3 dòng dưới:
-        // Intent intent = new Intent(this, com.example.easyvocab.quiz.QuizActivity.class);
-        // intent.putExtra(DeckListActivity.EXTRA_DECK_ID, deckId);
-        // startActivity(intent);
+        Intent intent = new Intent(this, com.example.easyvocab.quiz.QuizActivity.class);
+        intent.putExtra(DeckListActivity.EXTRA_DECK_ID, deckId);
+        startActivity(intent);
     }
 
     private void updateLearnedChip(TextView chip, boolean learned) {

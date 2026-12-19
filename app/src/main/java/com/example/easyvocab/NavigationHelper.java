@@ -10,6 +10,7 @@ import android.widget.Toast;
 import androidx.core.content.ContextCompat;
 
 import com.example.easyvocab.deck.DeckListActivity;
+import com.example.easyvocab.quiz.StatisticsActivity;
 
 /**
  * Hỗ trợ gắn sự kiện và đổi màu cho thanh điều hướng phía dưới.
@@ -62,13 +63,12 @@ public final class NavigationHelper {
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                 activity.startActivity(intent);
             } else if ("study".equals(tabName)) {
-                Toast.makeText(activity,
-                        "Màn học Flashcard sẽ được nối với phần của Thành viên 2.",
-                        Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(activity, DeckListActivity.class);
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                activity.startActivity(intent);
             } else {
-                Toast.makeText(activity,
-                        "Màn thống kê sẽ được nối với phần của Thành viên 2.",
-                        Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(activity, StatisticsActivity.class);
+                activity.startActivity(intent);
             }
         });
     }

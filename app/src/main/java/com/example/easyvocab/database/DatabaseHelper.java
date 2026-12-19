@@ -425,6 +425,26 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return sessions;
     }
 
+    /** Lấy lịch sử kiểm tra của riêng tài khoản hiện tại, mới nhất trước. */
+    public List<StudySession> getStudySessions(long userId) {
+        List<StudySession> sessions = new ArrayList<>();
+        String sql = "SELECT s.* FROM StudySessions s INNER JOIN Decks d ON s.deck_id = d.id "
+                + "WHERE d.user_id = ? ORDER BY s.id DESC";
+        try (Cursor cursor = getReadableDatabase().rawQuery(sql, new String[]{String.valueOf(userId)})) {
+            while (cursor.moveToNext()) sessions.add(readStudySession(cursor));
+        }
+        return sessions;
+    }
+
+    /** Trả tên bộ từ cho lịch sử của tài khoản; null nếu không còn bộ tương ứng. */
+    public String getDeckNameForUser(long deckId, long userId) {
+        try (Cursor cursor = getReadableDatabase().query("Decks", new String[]{"name"},
+                "id = ? AND user_id = ?", new String[]{String.valueOf(deckId), String.valueOf(userId)},
+                null, null, null)) {
+            return cursor.moveToFirst() ? cursor.getString(0) : null;
+        }
+    }
+
     public int getStudySessionCount() {
         return getStudySessionCount(0);
     }
