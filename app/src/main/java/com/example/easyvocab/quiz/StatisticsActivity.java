@@ -1,4 +1,4 @@
-﻿package com.example.easyvocab.quiz;
+package com.example.easyvocab.quiz;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
