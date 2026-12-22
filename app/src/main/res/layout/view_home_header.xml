@@ -29,25 +29,31 @@
             android:textSize="18sp"
             android:textStyle="bold" />
 
+        <!-- Nút Đăng xuất chuẩn đét y hệt Figma image_2.png -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLogout"
             style="@style/Widget.Material3.Button"
             android:layout_width="wrap_content"
-            android:layout_height="32dp"
+            android:layout_height="36dp"
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:minWidth="0dp"
             android:minHeight="0dp"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
-            android:text="@string/logout_button"
+            android:paddingStart="14dp"
+            android:paddingEnd="16dp"
+            android:text="Đăng xuất"
             android:textAllCaps="false"
-            android:textColor="@color/primary_blue"
-            android:textSize="11sp"
+            android:textColor="#5346E0"
+            android:textSize="12sp"
             android:textStyle="bold"
-            app:backgroundTint="@color/lavender_light"
-            app:cornerRadius="16dp"
-            app:strokeWidth="0dp" />
+            app:backgroundTint="#F0EFFF"
+            app:cornerRadius="18dp"
+            app:icon="@drawable/ic_logout"
+            app:iconPadding="6dp"
+            app:iconSize="18dp"
+            app:iconTint="#5346E0"
+            app:strokeColor="#DDD9FF"
+            app:strokeWidth="1dp" />
     </LinearLayout>
 
     <TextView

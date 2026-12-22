@@ -65,7 +65,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:minHeight="250dp"
+                android:minHeight="230dp"
                 app:cardBackgroundColor="@color/card_white"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="2dp"
@@ -159,91 +159,93 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Thanh nút chuyển thẻ Trước / Sau -->
+            <!-- Hàng 1: Nút chuyển thẻ Trước (trái) & Sau (phải) dạng Pill Bo Tròn y hệt Figma image_3.png -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
+                android:gravity="center_vertical"
                 android:orientation="horizontal">
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnPrevious"
                     style="@style/Widget.Material3.Button"
-                    android:layout_width="0dp"
-                    android:layout_height="44dp"
-                    android:layout_marginEnd="6dp"
-                    android:layout_weight="1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="38dp"
                     android:insetTop="0dp"
                     android:insetBottom="0dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
                     android:text="←  Trước"
                     android:textAllCaps="false"
-                    android:textColor="@color/primary_blue"
+                    android:textColor="@color/text_primary"
                     android:textSize="13sp"
                     android:textStyle="bold"
                     app:backgroundTint="@color/card_white"
-                    app:cornerRadius="12dp"
+                    app:cornerRadius="19dp"
                     app:strokeColor="@color/border_soft"
                     app:strokeWidth="1dp" />
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnNext"
                     style="@style/Widget.Material3.Button"
-                    android:layout_width="0dp"
-                    android:layout_height="44dp"
-                    android:layout_marginStart="6dp"
-                    android:layout_weight="1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="38dp"
                     android:insetTop="0dp"
                     android:insetBottom="0dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
                     android:text="Sau  →"
                     android:textAllCaps="false"
-                    android:textColor="@color/primary_blue"
+                    android:textColor="@color/text_primary"
                     android:textSize="13sp"
                     android:textStyle="bold"
                     app:backgroundTint="@color/card_white"
-                    app:cornerRadius="12dp"
+                    app:cornerRadius="19dp"
                     app:strokeColor="@color/border_soft"
                     app:strokeWidth="1dp" />
             </LinearLayout>
 
-            <!-- Thanh nút trạng thái Đã thuộc / Học lại -->
-            <LinearLayout
+            <!-- Hàng 2: Nút Đã thuộc Full Rộng màu xanh lục y hệt Figma image_3.png -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLearned"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:orientation="horizontal">
+                android:layout_height="50dp"
+                android:layout_marginTop="16dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="✓  Đã thuộc"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:backgroundTint="#0F9F6E"
+                app:cornerRadius="16dp" />
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnLearned"
-                    android:layout_width="0dp"
-                    android:layout_height="46dp"
-                    android:layout_marginEnd="6dp"
-                    android:layout_weight="1"
-                    android:insetTop="0dp"
-                    android:insetBottom="0dp"
-                    android:text="✓  Đã thuộc"
-                    android:textAllCaps="false"
-                    android:textColor="@color/green_text"
-                    android:textSize="13sp"
-                    android:textStyle="bold"
-                    app:backgroundTint="@color/green_soft"
-                    app:cornerRadius="12dp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnNotLearned"
-                    android:layout_width="0dp"
-                    android:layout_height="46dp"
-                    android:layout_marginStart="6dp"
-                    android:layout_weight="1"
-                    android:insetTop="0dp"
-                    android:insetBottom="0dp"
-                    android:text="↺  Học lại"
-                    android:textAllCaps="false"
-                    android:textColor="@color/orange_text"
-                    android:textSize="13sp"
-                    android:textStyle="bold"
-                    app:backgroundTint="@color/orange_soft"
-                    app:cornerRadius="12dp" />
-            </LinearLayout>
+            <!-- Hàng 3: Nút Học lại Full Rộng màu vàng kem y hệt Figma image_3.png -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnNotLearned"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="12dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="↺  Học lại"
+                android:textAllCaps="false"
+                android:textColor="#92400E"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:backgroundTint="#FEF3C7"
+                app:cornerRadius="16dp" />
         </LinearLayout>
     </ScrollView>
 
