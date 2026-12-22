@@ -2,4 +2,5 @@
     <string name="app_name">EasyVocab</string>
     <string name="app_logo_description">Logo ứng dụng EasyVocab</string>
     <string name="back_button_description">Quay lại</string>
+    <string name="logout_button">↳  Đăng xuất</string>
 </resources>

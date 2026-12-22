@@ -47,7 +47,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:letterSpacing="0.04"
-                        android:text="MỤC TIÊU HÔM NAY"
+                        android:text="MỤC TIÊU HOÀN THÀNH"
                         android:textColor="@color/text_secondary"
                         android:textSize="11sp"
                         android:textStyle="bold" />

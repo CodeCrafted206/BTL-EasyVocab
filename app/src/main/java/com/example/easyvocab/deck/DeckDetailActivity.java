@@ -19,18 +19,24 @@ import androidx.core.content.ContextCompat;
 
 import com.example.easyvocab.BaseActivity;
 import com.example.easyvocab.R;
+import com.example.easyvocab.auth.SessionManager;
 import com.example.easyvocab.database.DatabaseHelper;
 import com.example.easyvocab.flashcard.AddEditWordActivity;
+import com.example.easyvocab.flashcard.FlashcardActivity;
 import com.example.easyvocab.model.Deck;
 import com.example.easyvocab.model.Flashcard;
+import com.example.easyvocab.quiz.QuizActivity;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Màn hình chi tiết bộ từ: xem tiến độ, tìm kiếm và quản lý các từ vựng trong bộ.
  */
 public class DeckDetailActivity extends BaseActivity {
     private DatabaseHelper databaseHelper;
+    private SessionManager sessionManager;
     private long deckId;
     private TextView progressText;
     private TextView progressPercent;
@@ -45,6 +51,7 @@ public class DeckDetailActivity extends BaseActivity {
         showScreen(R.layout.activity_deck_detail);
 
         databaseHelper = new DatabaseHelper(this);
+        sessionManager = new SessionManager(this);
         deckId = getIntent().getLongExtra(DeckListActivity.EXTRA_DECK_ID, -1);
 
         progressText = findViewById(R.id.tvDeckProgress);
@@ -54,7 +61,10 @@ public class DeckDetailActivity extends BaseActivity {
         flashcardList = findViewById(R.id.llFlashcardList);
         emptyFlashcards = findViewById(R.id.tvEmptyFlashcards);
 
-        if (deckId < 0 || databaseHelper.getDeckById(deckId) == null) {
+        Deck deck = databaseHelper.getDeckById(deckId);
+        long currentUserId = sessionManager.getCurrentUserId();
+
+        if (deckId < 0 || deck == null || deck.getUserId() != currentUserId) {
             finish();
             return;
         }
@@ -97,7 +107,8 @@ public class DeckDetailActivity extends BaseActivity {
 
     private void loadDeckInfo() {
         Deck deck = databaseHelper.getDeckById(deckId);
-        if (deck == null) {
+        long currentUserId = sessionManager != null ? sessionManager.getCurrentUserId() : -1;
+        if (deck == null || deck.getUserId() != currentUserId) {
             finish();
             return;
         }
@@ -179,20 +190,31 @@ public class DeckDetailActivity extends BaseActivity {
             Toast.makeText(this, "Bộ từ này chưa có từ vựng nào để học.", Toast.LENGTH_SHORT).show();
             return;
         }
-        Intent intent = new Intent(this, com.example.easyvocab.flashcard.FlashcardActivity.class);
+        Intent intent = new Intent(this, FlashcardActivity.class);
         intent.putExtra(DeckListActivity.EXTRA_DECK_ID, deckId);
         startActivity(intent);
     }
 
     private void handleStartQuiz() {
-        int wordCount = databaseHelper.getFlashcardCountForDeck(deckId);
-        if (wordCount < 4) {
+        List<Flashcard> flashcards = databaseHelper.getFlashcardsByDeck(deckId);
+        List<String> uniqueMeanings = new ArrayList<>();
+        if (flashcards != null) {
+            for (Flashcard card : flashcards) {
+                String norm = card.getVietnameseMeaning() == null ? "" : card.getVietnameseMeaning().trim().toLowerCase(Locale.ROOT);
+                if (!norm.isEmpty() && !uniqueMeanings.contains(norm)) {
+                    uniqueMeanings.add(norm);
+                }
+            }
+        }
+
+        if (flashcards == null || flashcards.size() < 4 || uniqueMeanings.size() < 4) {
             Toast.makeText(this,
-                    "Cần ít nhất 4 từ vựng trong bộ để tạo bài kiểm tra trắc nghiệm.",
-                    Toast.LENGTH_SHORT).show();
+                    "Cần ít nhất 4 từ vựng có nghĩa tiếng Việt khác nhau để tạo bài kiểm tra.",
+                    Toast.LENGTH_LONG).show();
             return;
         }
-        Intent intent = new Intent(this, com.example.easyvocab.quiz.QuizActivity.class);
+
+        Intent intent = new Intent(this, QuizActivity.class);
         intent.putExtra(DeckListActivity.EXTRA_DECK_ID, deckId);
         startActivity(intent);
     }

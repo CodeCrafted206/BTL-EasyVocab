@@ -2,25 +2,31 @@ package com.example.easyvocab.auth;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
-
+import com.example.easyvocab.BaseActivity;
 import com.example.easyvocab.R;
 import com.example.easyvocab.database.DatabaseHelper;
+import com.google.android.material.textfield.TextInputLayout;
 
-public class RegisterActivity extends AppCompatActivity {
+public class RegisterActivity extends BaseActivity {
+    private TextInputLayout tilUsername, tilPassword, tilConfirmPassword, tilAge, tilFavoriteNumber;
     private EditText etUsername, etPassword, etConfirmPassword, etAge, etFavoriteNumber;
     private DatabaseHelper databaseHelper;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_register);
+        showScreen(R.layout.activity_register);
         databaseHelper = new DatabaseHelper(this);
+
+        tilUsername = findViewById(R.id.tilRegisterUsername);
+        tilPassword = findViewById(R.id.tilRegisterPassword);
+        tilConfirmPassword = findViewById(R.id.tilConfirmPassword);
+        tilAge = findViewById(R.id.tilAge);
+        tilFavoriteNumber = findViewById(R.id.tilFavoriteNumber);
 
         etUsername = findViewById(R.id.etRegisterUsername);
         etPassword = findViewById(R.id.etRegisterPassword);
@@ -30,7 +36,9 @@ public class RegisterActivity extends AppCompatActivity {
 
         findViewById(R.id.btnRegister).setOnClickListener(view -> register());
         TextView tvBackLogin = findViewById(R.id.tvBackLogin);
-        tvBackLogin.setOnClickListener(view -> finish());
+        if (tvBackLogin != null) {
+            tvBackLogin.setOnClickListener(view -> finish());
+        }
     }
 
     private void register() {
@@ -42,46 +50,42 @@ public class RegisterActivity extends AppCompatActivity {
 
         clearErrors();
         if (username.length() < 3) {
-            etUsername.setError("Tên đăng nhập cần ít nhất 3 ký tự");
-            etUsername.requestFocus();
+            setError(tilUsername, etUsername, "Tên đăng nhập cần ít nhất 3 ký tự");
             return;
         }
         if (password.length() < 6) {
-            etPassword.setError("Mật khẩu cần ít nhất 6 ký tự");
-            etPassword.requestFocus();
+            setError(tilPassword, etPassword, "Mật khẩu cần ít nhất 6 ký tự");
             return;
         }
         if (!password.equals(confirmPassword)) {
-            etConfirmPassword.setError("Mật khẩu nhập lại chưa khớp");
-            etConfirmPassword.requestFocus();
+            setError(tilConfirmPassword, etConfirmPassword, "Mật khẩu nhập lại chưa khớp");
             return;
         }
         if (ageText.isEmpty()) {
-            etAge.setError("Vui lòng nhập tuổi");
-            etAge.requestFocus();
+            setError(tilAge, etAge, "Vui lòng nhập tuổi");
             return;
         }
         int age;
         try {
             age = Integer.parseInt(ageText);
         } catch (NumberFormatException exception) {
-            etAge.setError("Tuổi không hợp lệ");
-            etAge.requestFocus();
+            setError(tilAge, etAge, "Tuổi không hợp lệ");
             return;
         }
         if (age < 1 || age > 150) {
-            etAge.setError("Tuổi phải từ 1 đến 150");
-            etAge.requestFocus();
+            setError(tilAge, etAge, "Tuổi phải từ 1 đến 150");
             return;
         }
         if (favoriteNumber.isEmpty()) {
-            etFavoriteNumber.setError("Vui lòng nhập con số yêu thích");
-            etFavoriteNumber.requestFocus();
+            setError(tilFavoriteNumber, etFavoriteNumber, "Vui lòng nhập con số yêu thích");
+            return;
+        }
+        if (!favoriteNumber.matches("\\d{4,}")) {
+            setError(tilFavoriteNumber, etFavoriteNumber, "Con số yêu thích phải gồm ít nhất 4 chữ số");
             return;
         }
         if (databaseHelper.isUsernameExists(username)) {
-            etUsername.setError("Tên đăng nhập đã tồn tại");
-            etUsername.requestFocus();
+            setError(tilUsername, etUsername, "Tên đăng nhập đã tồn tại");
             return;
         }
 
@@ -99,7 +103,23 @@ public class RegisterActivity extends AppCompatActivity {
         finish();
     }
 
+    private void setError(TextInputLayout til, EditText et, String message) {
+        if (til != null) {
+            til.setError(message);
+        } else if (et != null) {
+            et.setError(message);
+        }
+        if (et != null) {
+            et.requestFocus();
+        }
+    }
+
     private void clearErrors() {
+        if (tilUsername != null) tilUsername.setError(null);
+        if (tilPassword != null) tilPassword.setError(null);
+        if (tilConfirmPassword != null) tilConfirmPassword.setError(null);
+        if (tilAge != null) tilAge.setError(null);
+        if (tilFavoriteNumber != null) tilFavoriteNumber.setError(null);
         etUsername.setError(null);
         etPassword.setError(null);
         etConfirmPassword.setError(null);

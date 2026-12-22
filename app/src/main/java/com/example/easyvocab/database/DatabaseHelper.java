@@ -169,16 +169,24 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     /**
      * Tăng bộ đếm nhập sai con số yêu thích. Nếu đủ 5 lần sẽ khóa khôi phục 15 phút.
+     * Tự động reset bộ đếm nếu thời gian khóa cũ đã hết hạn.
      */
     public int increaseRecoveryFailure(long userId) {
         User user = getUserById(userId);
         if (user == null) return 0;
 
-        int nextAttempts = user.getFailedRecoveryAttempts() + 1;
+        int currentAttempts = user.getFailedRecoveryAttempts();
+        if (user.getRecoveryLockedUntil() > 0 && System.currentTimeMillis() >= user.getRecoveryLockedUntil()) {
+            currentAttempts = 0;
+        }
+
+        int nextAttempts = currentAttempts + 1;
         ContentValues values = new ContentValues();
         values.put("failed_recovery_attempts", nextAttempts);
         if (nextAttempts >= MAX_RECOVERY_ATTEMPTS) {
             values.put("recovery_locked_until", System.currentTimeMillis() + RECOVERY_LOCK_DURATION_MS);
+        } else {
+            values.put("recovery_locked_until", 0);
         }
         getWritableDatabase().update("Users", values, "id = ?",
                 new String[]{String.valueOf(userId)});

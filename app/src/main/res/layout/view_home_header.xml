@@ -33,20 +33,21 @@
             android:id="@+id/btnLogout"
             style="@style/Widget.Material3.Button"
             android:layout_width="wrap_content"
-            android:layout_height="34dp"
+            android:layout_height="32dp"
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:minWidth="0dp"
+            android:minHeight="0dp"
             android:paddingStart="12dp"
             android:paddingEnd="12dp"
-            android:text="Đăng xuất"
+            android:text="@string/logout_button"
             android:textAllCaps="false"
-            android:textColor="@color/text_secondary"
+            android:textColor="@color/primary_blue"
             android:textSize="11sp"
-            app:backgroundTint="@color/card_white"
-            app:cornerRadius="18dp"
-            app:strokeColor="@color/border_soft"
-            app:strokeWidth="1dp" />
+            android:textStyle="bold"
+            app:backgroundTint="@color/lavender_light"
+            app:cornerRadius="16dp"
+            app:strokeWidth="0dp" />
     </LinearLayout>
 
     <TextView
